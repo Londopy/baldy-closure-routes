@@ -29,6 +29,14 @@ function selectText(el) {
   sel.addRange(range);
 }
 
+// GoatCounter may be blocked, or throw where storage is off; counting must never change what a button does.
+// no_session counts every click, and the empty referrer keeps ?ref= on the page view only
+function track(name) {
+  try {
+    window.goatcounter?.count?.({ path: name, event: true, no_session: true, referrer: "" });
+  } catch {}
+}
+
 async function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
     await navigator.clipboard.writeText(text);
@@ -42,6 +50,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     const el = document.getElementById(btn.dataset.copy);
     try {
       await copyText(el.innerText.trim());
+      track(btn.dataset.track);
       flash(btn, "Copied");
       say(btn.dataset.copy === "f-body" ? "Letter copied. Fill in the brackets and add a line of your own." : "Copied");
     } catch {
@@ -54,7 +63,8 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
 document.querySelectorAll("[data-share]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const mapUrl = new URL(btn.dataset.share, location.href).href;
-    const pageUrl = location.href.split("#")[0];
+    // without the query, so a ?ref= tag isn't passed on to whoever this is shared with
+    const pageUrl = location.origin + location.pathname;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -62,6 +72,7 @@ document.querySelectorAll("[data-share]").forEach((btn) => {
           text: `${btn.dataset.title}. All maps and a comment letter: ${pageUrl}`,
           url: mapUrl,
         });
+        track(btn.dataset.track);
       } catch (err) {
         if (err.name !== "AbortError") say("Sharing didn't work here. Use Download, then share the file.");
       }
@@ -69,6 +80,7 @@ document.querySelectorAll("[data-share]").forEach((btn) => {
     }
     try {
       await copyText(mapUrl);
+      track(btn.dataset.track);
       flash(btn, "Link copied");
       say("Link to the full-size map copied");
     } catch {
@@ -87,17 +99,20 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   });
   ok.addEventListener("change", setGate);
   gated.forEach((a) => a.addEventListener("click", (e) => {
-    if (!ok.checked) e.preventDefault();
+    if (ok.checked) track(a.dataset.track);
+    else e.preventDefault();
   }));
   dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
   btn.addEventListener("click", () => {
     ok.checked = false;
     setGate();
     dialog.showModal();
+    track("gps-open");
   });
 });
 
 const mailto = document.getElementById("mailto");
+mailto.addEventListener("click", () => track("email-open"));
 const to = document.getElementById("f-to").innerText.trim();
 const subject = document.getElementById("f-subject").innerText.trim();
 const body = document.getElementById("f-body").innerText.trim().replace(/\n/g, "\r\n");

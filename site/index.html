@@ -22,6 +22,11 @@
 <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
+<script>
+  // ?ref= on a posted link names where the visit came from; in-app browsers often send no referrer
+  window.goatcounter = { referrer: () => goatcounter.get_query("ref") || document.referrer };
+</script>
+<script data-goatcounter="https://londopy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <svg width="0" height="0" class="sprite" aria-hidden="true">
@@ -55,7 +60,7 @@
 <main>
   <section id="maps" class="maps" aria-label="Maps">
     <figure class="map map-wide">
-      <a class="map-frame" href="maps/baldy_routes_overview.png" target="_blank" rel="noopener">
+      <a class="map-frame" href="maps/baldy_routes_overview.png" target="_blank" data-goatcounter-click="map-full-overview" data-goatcounter-no-session="1" rel="noopener">
         <img src="previews/baldy_routes_overview.jpg" width="1600" height="1557" alt="Overview map of the Mt. Baldy area: the closure is hatched in red south of Baldy's summit, with 11 numbered routes outside it, from the North Backbone and San Antonio Ridge to the Middle Fork and Cucamonga Peak trails." fetchpriority="high">
       </a>
       <figcaption>
@@ -64,15 +69,15 @@
           <p>%%DIMS baldy_routes_overview.png%% PNG</p>
         </div>
         <div class="actions">
-          <a class="btn" href="maps/baldy_routes_overview.png" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
-          <a class="btn" href="maps/baldy_routes_overview.png" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_overview.png%%</span></a>
-          <button class="btn" type="button" data-share="maps/baldy_routes_overview.png" data-title="Mt. Baldy closure: whole area, all routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
+          <a class="btn" href="maps/baldy_routes_overview.png" target="_blank" data-goatcounter-click="map-full-overview" data-goatcounter-no-session="1" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
+          <a class="btn" href="maps/baldy_routes_overview.png" download data-goatcounter-click="map-download-overview" data-goatcounter-no-session="1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_overview.png%%</span></a>
+          <button class="btn" type="button" data-share="maps/baldy_routes_overview.png" data-track="share-overview" data-title="Mt. Baldy closure: whole area, all routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
         </div>
       </figcaption>
     </figure>
 
     <figure class="map">
-      <a class="map-frame" href="maps/baldy_routes_baldy_north.png" target="_blank" rel="noopener">
+      <a class="map-frame" href="maps/baldy_routes_baldy_north.png" target="_blank" data-goatcounter-click="map-full-north" data-goatcounter-no-session="1" rel="noopener">
         <img src="previews/baldy_routes_baldy_north.jpg" width="1600" height="1834" loading="lazy" alt="North-side map: the North Backbone from Wrightwood over Pine and Dawson to Baldy, the northeast face and Harwood ridge from Stockton Flat, the Fish Fork north face, and San Antonio Ridge.">
       </a>
       <figcaption>
@@ -81,15 +86,15 @@
           <p>%%DIMS baldy_routes_baldy_north.png%% PNG</p>
         </div>
         <div class="actions">
-          <a class="btn" href="maps/baldy_routes_baldy_north.png" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
-          <a class="btn" href="maps/baldy_routes_baldy_north.png" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_baldy_north.png%%</span></a>
-          <button class="btn" type="button" data-share="maps/baldy_routes_baldy_north.png" data-title="Mt. Baldy closure: north-side routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
+          <a class="btn" href="maps/baldy_routes_baldy_north.png" target="_blank" data-goatcounter-click="map-full-north" data-goatcounter-no-session="1" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
+          <a class="btn" href="maps/baldy_routes_baldy_north.png" download data-goatcounter-click="map-download-north" data-goatcounter-no-session="1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_baldy_north.png%%</span></a>
+          <button class="btn" type="button" data-share="maps/baldy_routes_baldy_north.png" data-track="share-north" data-title="Mt. Baldy closure: north-side routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
         </div>
       </figcaption>
     </figure>
 
     <figure class="map">
-      <a class="map-frame" href="maps/baldy_routes_east_side.png" target="_blank" rel="noopener">
+      <a class="map-frame" href="maps/baldy_routes_east_side.png" target="_blank" data-goatcounter-click="map-full-east" data-goatcounter-no-session="1" rel="noopener">
         <img src="previews/baldy_routes_east_side.jpg" width="1600" height="1834" loading="lazy" alt="East-side map: Thunder via Baldy Notch, Telegraph from Coldwater Canyon and Middle Fork, Timber from Icehouse Saddle, and the Middle Fork and Cucamonga Peak trails to Cucamonga, Etiwanda and Bighorn.">
       </a>
       <figcaption>
@@ -98,9 +103,9 @@
           <p>%%DIMS baldy_routes_east_side.png%% PNG</p>
         </div>
         <div class="actions">
-          <a class="btn" href="maps/baldy_routes_east_side.png" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
-          <a class="btn" href="maps/baldy_routes_east_side.png" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_east_side.png%%</span></a>
-          <button class="btn" type="button" data-share="maps/baldy_routes_east_side.png" data-title="Mt. Baldy closure: east-side routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
+          <a class="btn" href="maps/baldy_routes_east_side.png" target="_blank" data-goatcounter-click="map-full-east" data-goatcounter-no-session="1" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Full size</a>
+          <a class="btn" href="maps/baldy_routes_east_side.png" download data-goatcounter-click="map-download-east" data-goatcounter-no-session="1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download <span class="size">%%SIZE baldy_routes_east_side.png%%</span></a>
+          <button class="btn" type="button" data-share="maps/baldy_routes_east_side.png" data-track="share-east" data-title="Mt. Baldy closure: east-side routes"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span class="label">Share</span></button>
         </div>
       </figcaption>
     </figure>
@@ -125,8 +130,8 @@
     </ul>
     <label class="agree"><input type="checkbox" id="gps-ok"> I understand these lines are for planning, not navigation</label>
     <div class="dialog-actions">
-      <a class="btn btn-primary" href="downloads/baldy_closure_routes.gpx" download data-gated aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>GPX <span class="size">%%SIZE baldy_closure_routes.gpx%%</span></a>
-      <a class="btn btn-primary" href="downloads/baldy_closure_routes.kml" download data-gated aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>KML <span class="size">%%SIZE baldy_closure_routes.kml%%</span></a>
+      <a class="btn btn-primary" href="downloads/baldy_closure_routes.gpx" download data-gated data-track="gps-gpx" aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>GPX <span class="size">%%SIZE baldy_closure_routes.gpx%%</span></a>
+      <a class="btn btn-primary" href="downloads/baldy_closure_routes.kml" download data-gated data-track="gps-kml" aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>KML <span class="size">%%SIZE baldy_closure_routes.kml%%</span></a>
       <button class="btn" type="button" data-close>Close</button>
     </div>
   </dialog>
@@ -307,17 +312,17 @@
       <div class="field">
         <dt>To</dt>
         <dd><span id="f-to" class="field-value">SanAntonioCanyonVUM@usda.gov</span>
-          <button class="btn btn-small" type="button" data-copy="f-to"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy</span></button></dd>
+          <button class="btn btn-small" type="button" data-copy="f-to" data-track="copy-to"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy</span></button></dd>
       </div>
       <div class="field">
         <dt>Subject</dt>
         <dd><span id="f-subject" class="field-value">Comment for San Antonio Canyon - Forest Order 05-01-26-15 (Mt. Baldy closure)</span>
-          <button class="btn btn-small" type="button" data-copy="f-subject"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy</span></button></dd>
+          <button class="btn btn-small" type="button" data-copy="f-subject" data-track="copy-subject"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy</span></button></dd>
       </div>
     </dl>
 
     <div class="letter-tools">
-      <button class="btn btn-primary" type="button" data-copy="f-body"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy letter</span></button>
+      <button class="btn btn-primary" type="button" data-copy="f-body" data-track="copy-letter"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy letter</span></button>
       <a class="btn" id="mailto" href="mailto:SanAntonioCanyonVUM@usda.gov"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Open in email app</a>
       <p class="tools-note">Some email apps cut long letters short. If yours arrives cut off, use Copy letter and paste it in.</p>
     </div>
@@ -357,7 +362,7 @@ Sincerely,
       <div class="contacts">
         <div class="contact">
           <p class="contact-label">Angeles NF Supervisor's Office</p>
-          <a class="contact-value" href="tel:+16265741613"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(626) 574-1613</a>
+          <a class="contact-value" href="tel:+16265741613" data-goatcounter-click="call-supervisor" data-goatcounter-no-session="1"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(626) 574-1613</a>
         </div>
         <div class="contact">
           <p class="contact-label">Mail</p>
@@ -365,7 +370,7 @@ Sincerely,
 Attn: San Antonio Canyon Visitor Use
 110 N. Wabash Ave.
 Glendora, CA 91741</address>
-          <button class="btn btn-small" type="button" data-copy="f-address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy address</span></button>
+          <button class="btn btn-small" type="button" data-copy="f-address" data-track="copy-address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="label">Copy address</span></button>
         </div>
       </div>
     </aside>
@@ -375,6 +380,7 @@ Glendora, CA 91741</address>
 <footer class="foot">
   <p>Maps by Londopy, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: share and adapt them, with credit and a link back here. Elevation from AWS Terrain Tiles (USGS 3DEP). Trails and roads from the USDA Forest Service and the US Census Bureau.</p>
   <p><a href="https://github.com/Londopy/baldy-closure-routes">Scripts, route data and the full write-up on GitHub</a>. Corrections welcome as <a href="https://github.com/Londopy/baldy-closure-routes/issues">issues</a>.</p>
+  <p>Visits and button clicks are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies.</p>
   <p class="related">Related: <a href="https://londo.me/socal-snowpack-sim/">SoCal snowpack sim</a> (<a href="https://github.com/Londopy/socal-snowpack-sim">repo</a>), a terrain and snowpack simulator for 34 Southern California touring peaks, and <a href="https://github.com/Londopy/socal-snow">socal-snow</a>, hourly snowpack model runs on real weather. Both are learning tools, not avalanche forecasts.</p>
 </footer>
 

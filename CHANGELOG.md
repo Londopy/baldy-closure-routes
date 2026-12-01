@@ -12,6 +12,7 @@ All notable changes to baldy-closure-routes are listed here. The format follows
 - Map page at https://londo.me/baldy-closure-routes/ with the full-size maps to open, download and share, and the comment letter to copy or open in an email app.
 - Peak-by-peak guide and a dated order status line on the map page.
 - GPX and KML downloads of the routes, closed trails, closure area and peaks, behind a not-for-navigation warning.
+- Visit and action counts with GoatCounter, without cookies. A `?ref=` tag on a posted link is counted as where the visit came from.
 
 ### Changed
 

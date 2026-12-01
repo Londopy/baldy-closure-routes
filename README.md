@@ -12,6 +12,11 @@ outside the Angeles National Forest "Mount Baldy Area Closure", Forest Order
 
 **Maps and the comment letter as a page: https://londo.me/baldy-closure-routes/**
 
+The page counts visits and button use (downloads, copies, shares) with
+[GoatCounter](https://www.goatcounter.com/), which sets no cookies. Add
+`?ref=<where>` to a posted link, such as `?ref=facebook`, to see visits from it
+under referrers.
+
 <p align="center">
   <img src="maps/baldy_routes_overview.png" alt="Map of the Mt. Baldy area showing the approximate closure area in red hatching and 11 numbered routes outside it" width="720">
 </p>
