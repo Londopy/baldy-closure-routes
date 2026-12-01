@@ -10,6 +10,8 @@ Maps and notes on which peaks and routes around Mt. Baldy (Mt. San Antonio) sit
 outside the Angeles National Forest "Mount Baldy Area Closure", Forest Order
 05-01-26-15, in effect December 1, 2026 to April 30, 2027.
 
+**Maps and the comment letter as a page: https://londo.me/baldy-closure-routes/**
+
 <p align="center">
   <img src="maps/baldy_routes_overview.png" alt="Map of the Mt. Baldy area showing the approximate closure area in red hatching and 11 numbered routes outside it" width="720">
 </p>
@@ -31,6 +33,7 @@ https://www.fs.usda.gov/r05/angeles/alerts/mt-baldy-conditions
 | `maps/routes.json` | Every line on the maps as lon/lat polylines |
 | `data/gis/` | Official trail and road lines used (GeoJSON) |
 | `scripts/` | Python that downloads the data and draws the maps |
+| `site/` | The map page; `scripts/build_site.py site maps _site` builds it |
 
 ## How accurate the lines are
 
@@ -108,3 +111,5 @@ different reading of the order. Open an issue, or see
   Londopy and link back here.
 - The trail and road lines in `data/gis/` are US government data (Forest
   Service and Census Bureau) and are in the public domain.
+- The Public Sans font in `site/fonts/` is under the SIL Open Font License, see
+  [site/fonts/OFL.txt](site/fonts/OFL.txt).
