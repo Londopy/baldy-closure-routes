@@ -63,6 +63,13 @@ def main():
     mpp = d.m_per_px()
     H, W = z.shape
 
+    # every window and buffer below is a ground distance, so the traces behave the same at any DEM resolution
+    def px(metres):
+        return max(1, round(metres / mpp))
+
+    def odd(n):
+        return n if n % 2 else n + 1
+
     with open(os.path.join(gis, "fs_trails.json")) as f:
         fs_trails = json.load(f)["features"]
     with open(os.path.join(gis, "fs_roads.json")) as f:
@@ -90,8 +97,8 @@ def main():
         return chain(parts, start)
 
     # ---------- DEM cost surfaces ----------
-    tpi_s = z - uniform_filter(z, size=13)
-    tpi_b = z - uniform_filter(z, size=41)
+    tpi_s = z - uniform_filter(z, size=odd(px(205)))
+    tpi_b = z - uniform_filter(z, size=odd(px(650)))
     gy, gx = np.gradient(z, mpp)
     slope = np.hypot(gx, gy)
 
@@ -114,7 +121,7 @@ def main():
     for f in fs_trails:
         for l in geo_lines(f["geometry"]):
             burn(trail_mask, l)
-    trail_near = binary_dilation(trail_mask, iterations=3)
+    trail_near = binary_dilation(trail_mask, iterations=px(47))
 
     def on_trail(f):
         pts = [rc(p) for l in geo_lines(f["geometry"]) for p in l]
@@ -149,11 +156,17 @@ def main():
         return (rows_i >= rn) & (rows_i <= rs) & (cols_i >= cw_) & (cols_i <= ce_)
 
     def path(a, b, mode, block=None):
-        c = cost[mode]
+        # search a window around the two ends rather than the whole DEM; 3 km of slack is far more
+        # than any of these lines needs to detour
+        m = px(3000)
+        r0, r1 = max(min(a[0], b[0]) - m, 0), min(max(a[0], b[0]) + m + 1, H)
+        c0, c1 = max(min(a[1], b[1]) - m, 0), min(max(a[1], b[1]) + m + 1, W)
+        c = cost[mode][r0:r1, c0:c1]
         if block is not None:
-            c = np.where(block, 1e6, c)
-        idx, _ = route_through_array(c, a, b, fully_connected=True, geometric=True)
-        return [tuple(p) for p in idx]
+            c = np.where(block[r0:r1, c0:c1], 1e6, c)
+        idx, _ = route_through_array(c, (a[0] - r0, a[1] - c0), (b[0] - r0, b[1] - c0),
+                                     fully_connected=True, geometric=True)
+        return [(int(r) + r0, int(cc) + c0) for r, cc in idx]
 
     def ll(p):
         lon, lat = d.px_to_ll(p[1] + 0.5, p[0] + 0.5)
@@ -271,9 +284,11 @@ def main():
     hw = P["Mt. Harwood"]
     bb = np.zeros(z.shape, dtype=bool)
     for q in (rc(p) for p in t_backbone):
-        bb[max(q[0] - 4, 0):q[0] + 5, max(q[1] - 4, 0):q[1] + 5] = True
+        k = px(63)
+        bb[max(q[0] - k, 0):q[0] + k + 1, max(q[1] - k, 0):q[1] + k + 1] = True
         bb[q[0]:, q[1]] = True
-    hw_block = (bb & ~disc(hw, 6)) | box(34.2990, 34.40, -117.75, -117.6040) \
+    # the north box also stops the lidar trace wandering onto the spur north of Stockton Flat
+    hw_block = (bb & ~disc(hw, px(95))) | box(34.2960, 34.40, -117.75, -117.6040) \
         | box(34.2600, 34.2925, -117.6150, -117.5850)
     add(5, "Harwood northeast ridge from Stockton Flat (off trail, traced)",
         [to_ll(path(stockton, hw, "ridge", block=hw_block))])
@@ -303,14 +318,15 @@ def main():
     crest_line = (path(P["Thunder Mtn"], tp, "ridge") + path(tp, P["Timber Mtn"], "ridge")
                   + path(P["Timber Mtn"], icehouse_saddle, "ridge"))
     crest = np.zeros(z.shape, dtype=bool)
+    k, k3 = px(47), px(32)
     for q in crest_line:
-        crest[q[0] - 3:q[0] + 4, q[1] - 3:q[1] + 4] = True
+        crest[q[0] - k:q[0] + k + 1, q[1] - k:q[1] + k + 1] = True
         crest[q[0], :q[1]] = True
     for q in (rc(p) for p in t_three_t):
-        crest[q[0] - 2:q[0] + 3, q[1] - 2:q[1] + 3] = True
+        crest[q[0] - k3:q[0] + k3 + 1, q[1] - k3:q[1] + k3 + 1] = True
     k_mid = nearest_idx(t_mf, [-117.5840, 34.2530])
     add(8, "Telegraph east side from the Middle Fork Trail (off trail, traced)",
-        [to_ll(path(rc(t_mf[k_mid]), tp, "ridge", block=crest & ~disc(tp, 5)))])
+        [to_ll(path(rc(t_mf[k_mid]), tp, "ridge", block=crest & ~disc(tp, px(79))))])
 
     # 10 Bighorn from the Cucamonga-Bighorn saddle (traced)
     k_sad = nearest_idx(t_cuc, ll(cuc_saddle))
