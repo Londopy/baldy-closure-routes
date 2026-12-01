@@ -1,0 +1,15 @@
+# downloaded elevation tiles and the stitched DEM (rebuild with scripts/fetch_tiles.py)
+data/tiles_z*/
+data/*.npz
+__pycache__/
+*.pyc
+.venv/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+.env
