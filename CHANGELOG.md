@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to baldy-closure-routes are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Validated in CI by
+[patchnotes](https://github.com/Londopy/patchnotes).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-30
+
+### Added
+
+- Peak-by-peak write-up of Forest Order 05-01-26-15 (Mt. Baldy area closure, Dec 1, 2026 to Apr 30, 2027).
+- Overview, north-side and east-side maps with 11 numbered routes outside the closure.
+- Route lines as lon/lat polylines in `maps/routes.json`.
+- Sample comment email to the Forest Service, detailed and short versions.
+- Scripts that download the official trail, road and elevation data and redraw the maps.
+
+[Unreleased]: https://github.com/Londopy/baldy-closure-routes/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Londopy/baldy-closure-routes/releases/tag/v0.1.0
