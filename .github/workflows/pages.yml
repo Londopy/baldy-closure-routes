@@ -1,11 +1,11 @@
 name: Pages
 
-# Builds the map page (site/ plus the full-size maps, previews and share image)
+# Builds the map page (site/ plus the full-size maps, previews and GPX/KML files)
 # and publishes it to https://londo.me/baldy-closure-routes/.
 on:
   push:
     branches: [main]
-    paths: [site/**, maps/**, scripts/build_site.py, .github/workflows/pages.yml]
+    paths: [site/**, maps/**, scripts/build_site.py, scripts/render.py, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
-      - run: pip install Pillow
+      - run: pip install -r requirements.txt
       - run: python scripts/build_site.py site maps _site
 
       - uses: actions/upload-pages-artifact@v3
