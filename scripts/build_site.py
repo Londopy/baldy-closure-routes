@@ -1,4 +1,4 @@
-"""Assemble the GitHub Pages site: the page, full-size maps, previews and the share image.
+"""Assemble the GitHub Pages site: the page, full-size maps and previews.
 
 Usage: python build_site.py <site_dir> <maps_dir> <out_dir>
 """
@@ -10,9 +10,6 @@ import sys
 from PIL import Image
 
 PREVIEW_WIDTH = 1600
-OG_SIZE = (1200, 630)
-# overview crop for the link preview: the closure and the routes around it
-OG_CROP = (150, 515, 2150, 1565)
 
 
 def human_size(n):
@@ -38,10 +35,6 @@ def main():
         im.resize((PREVIEW_WIDTH, h), Image.LANCZOS).save(
             os.path.join(out, "previews", name.replace(".png", ".jpg")), quality=86, optimize=True)
         print(f"{name}: {im.width}x{im.height}, preview {PREVIEW_WIDTH}x{h}")
-
-    overview = Image.open(os.path.join(maps, "baldy_routes_overview.png")).convert("RGB")
-    overview.crop(OG_CROP).resize(OG_SIZE, Image.LANCZOS).save(
-        os.path.join(out, "og.jpg"), quality=88, optimize=True)
 
     page = os.path.join(out, "index.html")
     with open(page, encoding="utf-8") as f:
