@@ -66,8 +66,9 @@ body {
   background: var(--ground);
   color: var(--ink);
   font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
 }
+
+.cap-text p, .btn .size, .field-value { font-variant-numeric: tabular-nums; }
 
 ::selection { background: var(--tan); color: var(--tan-ink); }
 
@@ -239,6 +240,13 @@ figcaption {
   text-wrap: balance;
 }
 .letter-head p { margin: 0; color: var(--muted); max-width: 40ch; }
+.letter-head .personal {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--tan);
+  color: var(--tan-ink);
+  border-radius: 3px;
+}
 
 .fields, .letter-tools, .letter, .also { grid-column: 2; }
 
@@ -254,7 +262,8 @@ figcaption {
 .field dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
 .field-value { font-weight: 600; overflow-wrap: anywhere; }
 
-.letter-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.letter-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.tools-note { flex-basis: 100%; margin: 0.25rem 0 0; color: var(--muted); font-size: 0.875rem; }
 
 .letter {
   white-space: pre-wrap;
@@ -269,8 +278,8 @@ figcaption {
 mark {
   background: var(--tan);
   color: var(--tan-ink);
-  padding: 0.05em 0.2em;
-  border-radius: 2px;
+  border-radius: 1px;
+  box-shadow: 0 0 0 0.12em var(--tan);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -293,11 +302,14 @@ address { font-style: normal; white-space: pre-line; margin-bottom: 0.625rem; }
   font-size: 0.875rem;
 }
 .foot p { margin: 0 0 0.375rem; max-width: 80ch; }
+.foot .related { margin-top: 1rem; }
 
 .toast {
   position: fixed;
   left: 50%;
   bottom: 1.25rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
   margin: 0;
   padding: 0.625rem 1rem;
   background: var(--ink);

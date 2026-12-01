@@ -43,7 +43,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     try {
       await copyText(el.innerText.trim());
       flash(btn, "Copied");
-      say(btn.dataset.copy === "f-body" ? "Letter copied. Fill in the highlighted brackets." : "Copied");
+      say(btn.dataset.copy === "f-body" ? "Letter copied. Fill in the brackets and add a line of your own." : "Copied");
     } catch {
       selectText(el);
       say("Your browser blocked copying. The text is selected: press Ctrl+C (or Cmd+C).");
@@ -72,7 +72,7 @@ document.querySelectorAll("[data-share]").forEach((btn) => {
       flash(btn, "Link copied");
       say("Link to the full-size map copied");
     } catch {
-      say("Couldn't copy the link. Right-click Full size and copy the link address.");
+      say("Couldn't copy the link. Long-press or right-click Full size to copy it.");
     }
   });
 });
