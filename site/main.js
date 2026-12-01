@@ -1,0 +1,84 @@
+const toast = document.querySelector(".toast");
+let toastTimer;
+
+function say(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function flash(btn, text) {
+  const label = btn.querySelector(".label");
+  if (!label) return;
+  const original = label.dataset.original || label.textContent;
+  label.dataset.original = original;
+  label.textContent = text;
+  btn.classList.add("done");
+  setTimeout(() => {
+    label.textContent = original;
+    btn.classList.remove("done");
+  }, 2000);
+}
+
+function selectText(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  throw new Error("clipboard unavailable");
+}
+
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    try {
+      await copyText(el.innerText.trim());
+      flash(btn, "Copied");
+      say(btn.dataset.copy === "f-body" ? "Letter copied. Fill in the highlighted brackets." : "Copied");
+    } catch {
+      selectText(el);
+      say("Your browser blocked copying. The text is selected: press Ctrl+C (or Cmd+C).");
+    }
+  });
+});
+
+document.querySelectorAll("[data-share]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const mapUrl = new URL(btn.dataset.share, location.href).href;
+    const pageUrl = location.href.split("#")[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: btn.dataset.title,
+          text: `${btn.dataset.title}. All maps and a comment letter: ${pageUrl}`,
+          url: mapUrl,
+        });
+      } catch (err) {
+        if (err.name !== "AbortError") say("Sharing didn't work here. Use Download, then share the file.");
+      }
+      return;
+    }
+    try {
+      await copyText(mapUrl);
+      flash(btn, "Link copied");
+      say("Link to the full-size map copied");
+    } catch {
+      say("Couldn't copy the link. Right-click Full size and copy the link address.");
+    }
+  });
+});
+
+const mailto = document.getElementById("mailto");
+const to = document.getElementById("f-to").innerText.trim();
+const subject = document.getElementById("f-subject").innerText.trim();
+const body = document.getElementById("f-body").innerText.trim().replace(/\n/g, "\r\n");
+mailto.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

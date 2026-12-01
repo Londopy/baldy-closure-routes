@@ -1,6 +1,9 @@
 # downloaded elevation tiles and the stitched DEM (rebuild with scripts/fetch_tiles.py)
 data/tiles_z*/
 data/*.npz
+# built by scripts/build_site.py
+_site/
+
 __pycache__/
 *.pyc
 .venv/
