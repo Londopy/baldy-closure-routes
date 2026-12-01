@@ -40,13 +40,15 @@
     <h1>Mt. Baldy closure maps</h1>
     <nav aria-label="On this page">
       <a href="#maps">Maps</a>
+      <a href="#peaks">Peaks</a>
       <a href="#letter">Comment letter</a>
       <a href="https://github.com/Londopy/baldy-closure-routes">Source on GitHub</a>
     </nav>
   </div>
+  <p class="status"><strong>Status, checked Nov 30, 2026:</strong> the <a href="https://www.fs.usda.gov/r05/angeles/alerts/mt-baldy-conditions">Mt. Baldy alert page</a> lists the closure as starting Dec 1. It's reviewed most Wednesdays and can lift early, so check there for the latest.</p>
   <div class="intro">
     <p class="lede">Forest Order 05-01-26-15 closes the Mt. Baldy area from <strong>Dec 1, 2026 to Apr 30, 2027</strong>. These maps show which peaks and routes stay outside it. They're full resolution and free to download, open, and share.</p>
-    <p class="key"><span class="swatch" aria-hidden="true"></span>The red hatching is my approximation of the closed area. The numbered lines are routes that stay outside it; off-trail lines are computer-traced, not GPS tracks. Not for navigation and not legal advice. Check the official Exhibit B map on the <a href="https://www.fs.usda.gov/r05/angeles/alerts/mt-baldy-conditions">Angeles NF Mt. Baldy alert page</a> before you go, and read the <a href="https://github.com/Londopy/baldy-closure-routes/blob/main/post.txt">peak-by-peak write-up</a> for what each route involves.</p>
+    <p class="key"><span class="swatch" aria-hidden="true"></span>The red hatching is my approximation of the closed area. The numbered lines are routes that stay outside it; off-trail lines are computer-traced, not GPS tracks. Not for navigation and not legal advice. Check the official Exhibit B map on the <a href="https://www.fs.usda.gov/r05/angeles/alerts/mt-baldy-conditions">Angeles NF Mt. Baldy alert page</a> before you go, and read the <a href="#peaks">peak-by-peak guide</a> for what each route involves.</p>
   </div>
 </header>
 
@@ -102,6 +104,196 @@
         </div>
       </figcaption>
     </figure>
+
+    <div class="gps">
+      <div>
+        <h2>Route lines for mapping apps</h2>
+        <p>All 11 routes, the closed trails, the approximate closure area and the peaks, as GPX (most GPS and phone apps) or KML (Google Earth, CalTopo). For planning only: read the warning before you download.</p>
+      </div>
+      <button class="btn" type="button" data-open="gps-dialog"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download GPX or KML</button>
+      <noscript><p>Not for navigation: off-trail lines are computer-traced, not GPS tracks. <a href="downloads/baldy_closure_routes.gpx" download>GPX</a>, <a href="downloads/baldy_closure_routes.kml" download>KML</a>.</p></noscript>
+    </div>
+  </section>
+
+  <dialog id="gps-dialog" class="gps-dialog" aria-labelledby="gps-title">
+    <h2 id="gps-title">These lines are not GPS tracks</h2>
+    <ul>
+      <li>Every leg marked traced or schematic on the maps was drawn by a computer along ridges and valleys on an elevation model with about 16 m pixels. That covers routes 2, 3, 4, 5, 7, 8, 10 and 11, plus the short summit spurs on 6 and 9. Those lines can be off by tens of meters and can run across cliffs, cornices and avalanche paths.</li>
+      <li>Route 3 (Fish Fork) is schematic only. It shows roughly where the route goes, nothing more.</li>
+      <li>The closure area is my approximation. It leaves out the ski area carve-out and the strip along Mt. Baldy Road. The official Exhibit B map is the authority.</li>
+      <li>On a GPS screen a guessed line looks exactly as trustworthy as a real trail. Use these to plan at home, not to follow in the field.</li>
+    </ul>
+    <label class="agree"><input type="checkbox" id="gps-ok"> I understand these lines are for planning, not navigation</label>
+    <div class="dialog-actions">
+      <a class="btn btn-primary" href="downloads/baldy_closure_routes.gpx" download data-gated aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>GPX <span class="size">%%SIZE baldy_closure_routes.gpx%%</span></a>
+      <a class="btn btn-primary" href="downloads/baldy_closure_routes.kml" download data-gated aria-disabled="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>KML <span class="size">%%SIZE baldy_closure_routes.kml%%</span></a>
+      <button class="btn" type="button" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <section id="peaks" class="peaks" aria-labelledby="peaks-title">
+    <div class="peaks-head">
+      <h2 id="peaks-title">Peak by peak</h2>
+      <p>My reading of Forest Order 05-01-26-15, its boundary description (Exhibit A) and the official map (Exhibit B). Route numbers match the maps. Heights here are published values; the maps show heights from the elevation model, which can be a few feet off. If you read it differently, <a href="https://github.com/Londopy/baldy-closure-routes/issues">open an issue</a>.</p>
+    </div>
+
+    <div class="rules">
+      <div>
+        <h3>The rule</h3>
+        <ul>
+          <li>In effect Dec 1, 2026 to Apr 30, 2027. Reviewed most Wednesdays, can lift early.</li>
+          <li>It is an area closure, not trails only. Being anywhere on National Forest land inside the hatched area is a violation, on trail or off. That includes Big Butch Wash, Register Ridge, the Bowl and the ski hut.</li>
+          <li>Max penalty: $5,000 and/or 6 months. Federal misdemeanor.</li>
+          <li>Closed trails: Baldy Trail/Bear Canyon (7W12), Baldy Bowl (7W02), Devils Backbone (7W05), Three T's (7W06), Icehouse Canyon (7W07), Chapman (7W07A), Ontario Peak (7W08). Closed road: Falls Rd/Notch service road (3N01).</li>
+          <li>Excluded: the Mt. Baldy ski area permit boundary and a narrow strip along Mt. Baldy Road.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where the line runs</h3>
+        <ul>
+          <li><strong>North edge:</strong> the Devils Backbone trail, from the ski area to Baldy's summit. Nothing north of it is hatched.</li>
+          <li><strong>West edge:</strong> the Baldy Trail (7W12) down to the Sheep Mountain Wilderness line.</li>
+          <li><strong>East and southeast edge:</strong> the Angeles NF boundary, which follows the ridge Thunder, Telegraph, Timber, Icehouse Saddle, Bighorn, Ontario. Everything east and south of that ridge is San Bernardino NF and is not in this order.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reality">
+      <h3>The legal side is the hard side</h3>
+      <p>These routes are north and east facing, steep, remote, and much more serious than the south-side routes that are closed. Avalanche terrain, rockfall, hard ice on Baldy's north side, and slow rescue. There is no avalanche forecast for this range. Legal is not the same as a good idea this week. Summits marked "on the line" sit right on the boundary, and a ranger may read it differently than you do.</p>
+    </div>
+
+    <ul class="peak-list">
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Mt. Baldy (San Antonio)</h3>
+          <p class="elev">10,064 ft</p>
+          <p class="tag tag-line">On the line</p>
+          <p class="rts"><span class="rt" style="--c:#1f77ff">1</span><span class="rt" style="--c:#ff7f0e">2</span><span class="rt" style="--c:#9467bd">3</span><span class="rt" style="--c:#17becf">4</span></p>
+        </div>
+        <div class="peak-body">
+          <p>The summit is the NW corner of the closure, so it sits on the line. Routes that stay outside until the top:</p>
+          <ul>
+            <li><strong>North Backbone (1):</strong> Wright Mtn, Pine, Dawson, Baldy. Blue Ridge Rd is listed as temporarily closed, so walk in from Wrightwood (Acorn Trail). Long exposed ridge, about 1,250 ft up from the Dawson saddle.</li>
+            <li><strong>Northeast face from Stockton Flat (2):</strong> up the canyon between Harwood and Dawson, then a long gully to the summit. Snow/ice climb (rated around AI2), serious avalanche terrain.</li>
+            <li><strong>North face from Fish Fork (3):</strong> technical and very remote. Experts only.</li>
+            <li><strong>San Antonio Ridge from Iron Mtn / Heaton Flat (4):</strong> class 3, roughly 10,000 ft of gain. Huge even in summer.</li>
+          </ul>
+          <p>Descent has to go back the way you came. Dropping south (Bowl, ski hut, Backbone, Bear Canyon) is inside the closure.</p>
+        </div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>West Baldy</h3>
+          <p class="elev">9,988 ft</p>
+          <p class="tag tag-out">Outside</p>
+          <p class="rts"><span class="rt" style="--c:#17becf">4</span></p>
+        </div>
+        <div class="peak-body"><p>Outside the closure. Reached from San Antonio Ridge, or by crossing Baldy's summit.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Mt. Harwood</h3>
+          <p class="elev">9,541 ft</p>
+          <p class="tag tag-out">Outside</p>
+          <p class="rts"><span class="rt rt-dark" style="--c:#e6c700">5</span></p>
+        </div>
+        <div class="peak-body"><p>The summit is just north of the Backbone trail and outside the hatching. Route: northeast ridge from Stockton Flat. Do not top out onto the Backbone trail or drop south.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Dawson Peak and Pine Mtn</h3>
+          <p class="elev">9,585 and 9,660 ft</p>
+          <p class="tag tag-out">Not affected</p>
+          <p class="rts"><span class="rt" style="--c:#1f77ff">1</span></p>
+        </div>
+        <div class="peak-body"><p>Not affected. North Backbone from Wrightwood.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Thunder Mtn</h3>
+          <p class="elev">8,587 ft</p>
+          <p class="tag tag-out">Via the resort</p>
+          <p class="rts"><span class="rt" style="--c:#8c564b">6</span></p>
+        </div>
+        <div class="peak-body"><p>On the ski area boundary. Legal via the resort (lifts, their rules). The Stockton Flat road (3N06) up to the Notch from the north is not hatched either; it is a gated service road, so foot travel only, and the resort decides what happens once you are on their permit.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Telegraph Peak</h3>
+          <p class="elev">8,976 ft</p>
+          <p class="tag tag-line">On the line</p>
+          <p class="rts"><span class="rt" style="--c:#e377c2">7</span><span class="rt" style="--c:#00a651">8</span></p>
+        </div>
+        <div class="peak-body">
+          <p>The summit is on the line. East and north slopes are outside.</p>
+          <ul>
+            <li><strong>East side from Middle Fork, Lytle Creek (8):</strong> off trail.</li>
+            <li><strong>North side from Coldwater Canyon / Stockton Flat (7):</strong> steep, known for rockfall.</li>
+          </ul>
+          <p>The Three T's trail on the ridge is closed, so stay east of the crest and off the trail. West face routes above Cedar Glen are inside.</p>
+        </div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Timber Mtn</h3>
+          <p class="elev">8,303 ft</p>
+          <p class="tag tag-line">On the line</p>
+          <p class="rts"><span class="rt" style="--c:#666666">11</span></p>
+        </div>
+        <div class="peak-body"><p>On the boundary ridge, and the only trail to it is the closed Three T's. The east side from Middle Fork is outside, but it is off trail and the summit is a gray area.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Cucamonga Peak and Etiwanda Peak</h3>
+          <p class="elev">8,859 ft (Cucamonga)</p>
+          <p class="tag tag-out">Outside</p>
+          <p class="rts"><span class="rt" style="--c:#0b3d91">9</span></p>
+        </div>
+        <div class="peak-body"><p>Outside the closure, and the cleanest legal summit of the bunch. Middle Fork Trail (6W01) to Icehouse Saddle, then the Cucamonga Peak Trail (7W04), which is not on the closed list. Icehouse Saddle itself sits on the line: arrive and leave on the east side.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Bighorn Peak</h3>
+          <p class="elev">8,441 ft</p>
+          <p class="tag tag-line">On the line</p>
+          <p class="rts"><span class="rt rt-dark" style="--c:#7fdb00">10</span></p>
+        </div>
+        <div class="peak-body"><p>The summit is on the line. Reach it from the Cucamonga-Bighorn saddle via the Cucamonga Peak Trail. The Ontario Peak trail from Icehouse Saddle is closed.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Ontario Peak</h3>
+          <p class="elev">8,693 ft</p>
+          <p class="tag tag-closed">No practical route</p>
+        </div>
+        <div class="peak-body"><p>The summit is on the south boundary line, and the trail and every normal approach are inside. The south side drops into Cucamonga Canyon, which has its own San Bernardino NF closure. Treat it as having no practical legal route.</p></div>
+      </li>
+      <li class="peak">
+        <div class="peak-id">
+          <h3>Sugarloaf Peak</h3>
+          <p class="elev">6,924 ft</p>
+          <p class="tag tag-closed">Closed</p>
+        </div>
+        <div class="peak-body"><p>Fully inside the closure.</p></div>
+      </li>
+    </ul>
+
+    <div class="access">
+      <div>
+        <h3>Access and permits</h3>
+        <ul>
+          <li><strong>Stockton Flat:</strong> Lytle Creek Rd, then about 7 miles of dirt on 3N06 to a gate. High clearance, 4WD if wet or snowy. Not on San Bernardino NF's road closure list, but I could not confirm current conditions.</li>
+          <li><strong>Middle Fork:</strong> Middle Fork Rd (2N58), about 3 rough dirt miles to the trailhead. Adventure Pass to park.</li>
+          <li><strong>Cucamonga Wilderness</strong> (Telegraph east side, Timber, Cucamonga, Bighorn, Etiwanda): permit required to enter, no camping, groups of 12 max. Call the Lytle Creek Ranger Station, <a href="tel:+19093822851">(909) 382-2851</a>.</li>
+          <li><strong>Big Tree Cucamonga Rd (1N34)</strong> is closed every year Sept 1 to Mar 1.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not in this order</h3>
+        <p>Wright Mtn/Blue Ridge, Baden-Powell, Waterman, San Gorgonio, San Jacinto, Mt. Pinos. Check roads, permits and conditions for each.</p>
+      </div>
+    </div>
   </section>
 
   <section id="letter" class="letter-section" aria-labelledby="letter-title">

@@ -77,6 +77,26 @@ document.querySelectorAll("[data-share]").forEach((btn) => {
   });
 });
 
+document.querySelectorAll("[data-open]").forEach((btn) => {
+  const dialog = document.getElementById(btn.dataset.open);
+  const ok = dialog.querySelector("#gps-ok");
+  const gated = dialog.querySelectorAll("[data-gated]");
+  const setGate = () => gated.forEach((a) => {
+    a.setAttribute("aria-disabled", String(!ok.checked));
+    a.tabIndex = ok.checked ? 0 : -1;
+  });
+  ok.addEventListener("change", setGate);
+  gated.forEach((a) => a.addEventListener("click", (e) => {
+    if (!ok.checked) e.preventDefault();
+  }));
+  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+  btn.addEventListener("click", () => {
+    ok.checked = false;
+    setGate();
+    dialog.showModal();
+  });
+});
+
 const mailto = document.getElementById("mailto");
 const to = document.getElementById("f-to").innerText.trim();
 const subject = document.getElementById("f-subject").innerText.trim();
