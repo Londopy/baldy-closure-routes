@@ -33,7 +33,7 @@ https://www.fs.usda.gov/r05/angeles/alerts/mt-baldy-conditions
 | `maps/routes.json` | Every line on the maps as lon/lat polylines |
 | `data/gis/` | Official trail and road lines used (GeoJSON) |
 | `scripts/` | Python that downloads the data and draws the maps |
-| `site/` | The map page; `scripts/build_site.py site maps _site` builds it |
+| `site/` | The map page; `scripts/build_site.py site maps _site` builds it, including the GPX and KML route files |
 
 ## How accurate the lines are
 
