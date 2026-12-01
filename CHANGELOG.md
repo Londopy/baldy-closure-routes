@@ -13,6 +13,11 @@ All notable changes to baldy-closure-routes are listed here. The format follows
 - Peak-by-peak guide and a dated order status line on the map page.
 - GPX and KML downloads of the routes, closed trails, closure area and peaks, behind a not-for-navigation warning.
 
+### Changed
+
+- Off-trail routes and peak heights now come from USGS 3DEP lidar at ~4 m instead of ~16 m terrain tiles. Route 5 now follows the valley out of Stockton Flat before climbing Harwood's northeast ridge, and route 7 follows the Coldwater drainage.
+- Map labels use a bundled copy of Inter, so the maps render the same on any machine.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

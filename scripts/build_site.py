@@ -16,7 +16,7 @@ from render import COLORS
 PREVIEW_WIDTH = 1600
 FT = 3.28084
 PAGE = "https://londo.me/baldy-closure-routes/"
-WARNING = ("NOT FOR NAVIGATION. Off-trail lines are computer-traced on a ~16 m elevation model, "
+WARNING = ("NOT FOR NAVIGATION. Off-trail lines are computer-traced on a ~4 m lidar elevation model, "
            "not GPS tracks, and can cross cliffs, cornices and avalanche paths. The closure "
            "boundary is approximate; the official Exhibit B map is the authority. " + PAGE)
 
