@@ -342,14 +342,16 @@ figcaption {
 .rt {
   display: inline-grid;
   place-items: center;
-  min-width: 1.6rem;
-  height: 1.6rem;
-  padding: 0 0.3rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
   border-radius: 999px;
   background: var(--c);
   border: 1.5px solid #1c211b;
   color: #fff;
-  font-size: 0.8125rem;
+  /* large-text size so the white numbers on the blue and purple routes clear 3:1 */
+  font-size: 1.1875rem;
+  line-height: 1;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
