@@ -3,6 +3,7 @@
 Usage: python render.py <dem.npz> <routes.json> <out_dir>
 """
 import json
+import os
 import sys
 
 import matplotlib
@@ -11,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib import font_manager
 from matplotlib.colors import LightSource, LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Polygon
@@ -35,6 +37,9 @@ ROAD_LABELS = [
     ("Glendora Ridge Rd", (-117.7000, 34.2260), 0),
     ("1N34 Big Tree Rd", (-117.5300, 34.2125), 0),
 ]
+# where a route's number badge sits, as a fraction of its visible length (default halfway);
+# route 9's halfway point is Icehouse Saddle, which already carries a label and route 11
+BADGE_AT = {9: 0.7}
 OFFSETS = {
     "Stockton Flat (end of 3N06)": ((8, 8), "left"),
     "N. Backbone TH": ((8, -4), "left"),
@@ -66,7 +71,16 @@ def smooth(xy, k=7):
     return s
 
 
+def use_inter():
+    # bundled so the maps come out the same on any machine, not in whatever font matplotlib finds
+    fonts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+    for style in ("Regular", "Bold", "Italic"):
+        font_manager.fontManager.addfont(os.path.join(fonts, f"Inter-{style}.ttf"))
+    plt.rcParams["font.family"] = "Inter"
+
+
 def main():
+    use_inter()
     d = Dem(sys.argv[1])
     with open(sys.argv[2]) as f:
         R = json.load(f)
@@ -165,7 +179,10 @@ def main():
             p = px(r["lines"][0])
             vis = np.where(inview(p))[0]
             if len(vis):
-                m = p[vis[len(vis) // 2]]
+                # placed by distance along the visible line; traced legs carry far more points than roads
+                seg = p[vis]
+                run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(seg, axis=0).T))])
+                m = seg[np.searchsorted(run, run[-1] * BADGE_AT.get(r["num"], 0.5))]
                 ax.text(m[0], m[1], str(r["num"]), fontsize=10 if big else 12, weight="bold",
                         color="white", ha="center", va="center", zorder=8,
                         bbox=dict(boxstyle="circle,pad=0.25", fc=col, ec="black", lw=0.9))
@@ -253,7 +270,7 @@ def main():
         fig.text(0.5, 0.012,
                  "Trails and roads: official Forest Service and Census lines. Off-trail routes ('traced') are computer-drawn along "
                  "ridges and valleys, NOT GPS tracks. Not for navigation.\nClosure per Forest Order 05-01-26-15; check the official "
-                 "Exhibit B map. Elevation: AWS Terrain Tiles (USGS 3DEP).",
+                 "Exhibit B map. Relief: AWS Terrain Tiles. Routes and heights: USGS 3DEP lidar.",
                  ha="center", va="bottom", fontsize=8.5, color="#222222")
         fig.subplots_adjust(left=0.01, right=0.99, top=0.962, bottom=0.225 if big else 0.2)
         out = f"{out_dir}/baldy_routes_{key}.png"
