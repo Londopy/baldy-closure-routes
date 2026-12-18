@@ -8,7 +8,7 @@
 
 Maps and notes on which peaks and routes around Mt. Baldy (Mt. San Antonio) sit
 outside the Angeles National Forest "Mount Baldy Area Closure", Forest Order
-05-01-26-15, in effect December 1, 2026 to April 30, 2027.
+05-01-26-16, in effect December 21, 2026 to January 20, 2027.
 
 **Maps and the comment letter as a page: https://londo.me/baldy-closure-routes/**
 
@@ -100,7 +100,7 @@ are in `scripts/render.py`.
   Warehouse (`EDW_TrailNFSPublish_01`, `EDW_RoadBasic_01`).
 - Other roads: US Census Bureau TIGERweb.
 - Closure boundary and closed trail list: Angeles National Forest, Forest Order
-  05-01-26-15, Exhibits A and B.
+  05-01-26-16, Exhibits A and B.
 
 ## Known gaps
 

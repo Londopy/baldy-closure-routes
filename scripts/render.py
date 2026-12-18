@@ -101,7 +101,7 @@ def main():
 
     views = {
         "overview": dict(w=-117.785, e=-117.515, s=34.198, n=34.372, size=(15, 14.6),
-                         title="Mt. Baldy area: routes outside the Dec 2026 closure"),
+                         title="Mt. Baldy area: routes outside the Dec 21, 2026 to Jan 20, 2027 closure"),
         "baldy_north": dict(w=-117.700, e=-117.585, s=34.262, n=34.358, size=(13, 14.9),
                             title="Baldy, Harwood, Dawson, Pine: north-side routes"),
         "east_side": dict(w=-117.650, e=-117.530, s=34.212, n=34.312, size=(13, 14.9),
@@ -269,7 +269,7 @@ def main():
         ax.set_title(v["title"], fontsize=15, weight="bold", pad=10)
         fig.text(0.5, 0.012,
                  "Trails and roads: official Forest Service and Census lines. Off-trail routes ('traced') are computer-drawn along "
-                 "ridges and valleys, NOT GPS tracks. Not for navigation.\nClosure per Forest Order 05-01-26-15; check the official "
+                 "ridges and valleys, NOT GPS tracks. Not for navigation.\nClosure per Forest Order 05-01-26-16; check the official "
                  "Exhibit B map. Relief: AWS Terrain Tiles. Routes and heights: USGS 3DEP lidar.",
                  ha="center", va="bottom", fontsize=8.5, color="#222222")
         fig.subplots_adjust(left=0.01, right=0.99, top=0.962, bottom=0.225 if big else 0.2)

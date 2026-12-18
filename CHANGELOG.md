@@ -16,6 +16,7 @@ All notable changes to baldy-closure-routes are listed here. The format follows
 
 ### Changed
 
+- Updated for Forest Order 05-01-26-16, which the Forest Service posted on Dec 17, 2026: the closure now runs Dec 21, 2026 to Jan 20, 2027. The boundary and the closed trail list match what these maps were drawn from under 05-01-26-15. The maps, page, link preview banner, write-up and comment letter carry the new order number and dates.
 - Off-trail routes and peak heights now come from USGS 3DEP lidar at ~4 m instead of ~16 m terrain tiles. Route 5 now follows the valley out of Stockton Flat before climbing Harwood's northeast ridge, and route 7 follows the Coldwater drainage.
 - Map labels use a bundled copy of Inter, so the maps render the same on any machine.
 

@@ -27,7 +27,7 @@ def human_size(n):
 
 def note(route):
     if route["kind"] == "closed":
-        return "Closed by Forest Order 05-01-26-15."
+        return "Closed by Forest Order 05-01-26-16."
     if "traced" in route["name"] or "schematic" in route["name"]:
         return "Computer-traced, not a GPS track."
     return "Official Forest Service lines."
