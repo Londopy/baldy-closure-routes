@@ -45,6 +45,7 @@
     <h1>Mt. Baldy closure maps</h1>
     <nav aria-label="On this page">
       <a href="#maps">Maps</a>
+      <a href="#explore">3D map</a>
       <a href="#peaks">Peaks</a>
       <a href="#letter">Comment letter</a>
       <a href="https://github.com/Londopy/baldy-closure-routes">Source on GitHub</a>
@@ -135,6 +136,20 @@
       <button class="btn" type="button" data-close>Close</button>
     </div>
   </dialog>
+
+  <section id="explore" class="explore" aria-labelledby="explore-title">
+    <div class="explore-head">
+      <h2 id="explore-title">Explore it in 3D</h2>
+      <p>The same routes, trails and closure area on lidar terrain you can drag, tilt and zoom. Switch to satellite, topo or slope angle, and point at a trail to see its name. It's the map from <a href="https://londo.me/socal-snowpack-sim/">SoCal snowpack sim</a>, and the same warning applies: traced lines aren't GPS tracks, and the hatching is approximate.</p>
+    </div>
+    <div class="explore-frame" id="explore-frame">
+      <img src="explore.jpg" width="1600" height="864" loading="lazy" alt="3D view of Mt. Baldy from the southwest, with the closure area hatched in red below the summit and trails dotted along the ridges.">
+      <div class="explore-start">
+        <button class="btn btn-primary" type="button" id="explore-load" data-src="https://londo.me/socal-snowpack-sim/?embed=1#p=baldy&amp;l=relief&amp;o=off&amp;s=0&amp;t=1&amp;x=1&amp;n=1">Load the 3D map</button>
+        <a class="btn" href="https://londo.me/socal-snowpack-sim/?embed=1#p=baldy&amp;l=relief&amp;o=off&amp;s=0&amp;t=1&amp;x=1&amp;n=1" target="_blank" rel="noopener" data-goatcounter-click="explore-open" data-goatcounter-no-session="1"><svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>Open on its own page</a>
+      </div>
+    </div>
+  </section>
 
   <section id="peaks" class="peaks" aria-labelledby="peaks-title">
     <div class="peaks-head">

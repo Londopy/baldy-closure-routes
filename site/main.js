@@ -111,6 +111,18 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   });
 });
 
+// the 3D map pulls a lot of terrain, so it only loads when asked for
+const exploreLoad = document.getElementById("explore-load");
+exploreLoad.addEventListener("click", () => {
+  const frame = document.createElement("iframe");
+  frame.src = exploreLoad.dataset.src;
+  frame.title = "3D map of the Mt. Baldy closure area, routes and trails";
+  frame.allow = "fullscreen";
+  document.getElementById("explore-frame").replaceChildren(frame);
+  frame.focus();
+  track("explore-load");
+});
+
 const mailto = document.getElementById("mailto");
 mailto.addEventListener("click", () => track("email-open"));
 const to = document.getElementById("f-to").innerText.trim();

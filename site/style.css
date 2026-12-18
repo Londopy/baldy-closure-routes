@@ -277,6 +277,47 @@ figcaption {
 .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
 .btn-primary .size { color: inherit; opacity: 0.75; }
 
+.explore {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 2px solid var(--ink);
+}
+.explore h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.explore-head p { margin: 0; max-width: 72ch; color: var(--muted); }
+.explore-head a { color: var(--ink); }
+.explore-frame {
+  position: relative;
+  height: clamp(26rem, 80vh, 48rem);
+  margin-top: 1.25rem;
+  background: var(--sage);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(28, 33, 27, 0.06), 0 8px 24px -12px rgba(28, 33, 27, 0.25);
+}
+.explore-frame img, .explore-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.explore-frame img { object-fit: cover; }
+.explore-start {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.625rem;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
 .peaks {
   margin-top: clamp(3.5rem, 8vw, 6rem);
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
