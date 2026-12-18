@@ -12,7 +12,7 @@ All notable changes to baldy-closure-routes are listed here. The format follows
 - Map page at https://londo.me/baldy-closure-routes/ with the full-size maps to open, download and share, and the comment letter to copy or open in an email app.
 - Peak-by-peak guide and a dated order status line on the map page.
 - GPX and KML downloads of the routes, closed trails, closure area and peaks, behind a not-for-navigation warning.
-- A 3D map section: the routes, trails and closure area on lidar terrain to drag, tilt and zoom, framed from SoCal snowpack sim and loaded only when asked for.
+- A 3D map section: the 11 routes in their colours and numbers, the trails and the closure area on terrain to drag, tilt and zoom, framed from SoCal snowpack sim and loaded only when asked for. It opens on the whole area, from Wrightwood to Cucamonga Peak.
 - Refreshing the page comes back to the same place, with the 3D map still open on the sheet and layers it had.
 - Visit and action counts with GoatCounter, without cookies. A `?ref=` tag on a posted link is counted as where the visit came from.
 
