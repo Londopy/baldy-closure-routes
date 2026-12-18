@@ -113,15 +113,63 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
 
 // the 3D map pulls a lot of terrain, so it only loads when asked for
 const exploreLoad = document.getElementById("explore-load");
+const mapSrc = exploreLoad.dataset.src;
+let mapFrame;
+
+function loadMap(src) {
+  mapFrame = document.createElement("iframe");
+  mapFrame.src = src;
+  mapFrame.title = "3D map of the Mt. Baldy closure area, routes and trails";
+  mapFrame.allow = "fullscreen";
+  document.getElementById("explore-frame").replaceChildren(mapFrame);
+}
+
 exploreLoad.addEventListener("click", () => {
-  const frame = document.createElement("iframe");
-  frame.src = exploreLoad.dataset.src;
-  frame.title = "3D map of the Mt. Baldy closure area, routes and trails";
-  frame.allow = "fullscreen";
-  document.getElementById("explore-frame").replaceChildren(frame);
-  frame.focus();
+  loadMap(mapSrc);
+  mapFrame.focus();
   track("explore-load");
 });
+
+// a refresh comes back to the same place, with the map open on the sheet and layers it had.
+// Phones jump to the #anchor in the address on a refresh, so the place is kept here
+const PLACE = "baldy-place";
+
+function savePlace() {
+  const place = { y: Math.round(scrollY) };
+  try {
+    // the map keeps its sheet and layers after the # of its own address
+    if (mapFrame) place.map = mapFrame.contentWindow.location.hash;
+  } catch {
+    // the map's address cannot be read if it is ever served from another site; it then opens as new
+    if (mapFrame) place.map = "#" + mapSrc.split("#")[1];
+  }
+  try {
+    sessionStorage.setItem(PLACE, JSON.stringify(place));
+  } catch {
+    // storage can be blocked; a refresh then starts from the top
+  }
+}
+addEventListener("pagehide", savePlace);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") savePlace();
+});
+
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  let place = null;
+  try {
+    place = JSON.parse(sessionStorage.getItem(PLACE));
+  } catch {
+    // as above
+  }
+  if (place) {
+    if (place.map) loadMap(mapSrc.split("#")[0] + place.map);
+    history.scrollRestoration = "manual";
+    // instant, as the page scrolls smoothly by default
+    const back = () => scrollTo({ top: place.y, behavior: "instant" });
+    back();
+    addEventListener("load", back);
+  }
+}
 
 const mailto = document.getElementById("mailto");
 mailto.addEventListener("click", () => track("email-open"));
